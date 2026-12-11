@@ -22,3 +22,9 @@ Thumbs.db
 # IDE
 .vscode/*
 !.vscode/extensions.json
+
+.env
+.env.*
+!.env.example
+# User-uploaded audio files
+backend/uploads/

@@ -1,15 +1,33 @@
+
 {
   "expo": {
-    "name": "frontend",
-    "slug": "frontend",
+    "name": "OMDG",
+    "slug": "omdg",
     "version": "1.0.0",
+    "scheme": "omdg",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "plugins": [
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.541091302877-1uvtl3md9s6v84nvsni0t9rcqfb5qfkm"
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow OMDG to access your microphone to record voice questions."
+        }
+      ]
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ohmydeargod.app"
     },
     "android": {
+      "package": "com.ohmydeargod.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -20,6 +38,11 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "a566e80e-6b9b-4949-aeb2-6efe840bafef"
+      }
     }
   }
 }

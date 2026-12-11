@@ -1,0 +1,22 @@
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: omdg-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: omdg_db
+      POSTGRES_USER: omdg_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - omdg_postgres_data_v2:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omdg_user -d omdg_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  omdg_postgres_data_v2:
